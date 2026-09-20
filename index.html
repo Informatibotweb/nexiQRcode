@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuarCode - Generatore QR Code</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+    <div class="loader-content">
+        <div class="loader-qr">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span class="accent"></span><span></span><span></span>
+            <span></span><span></span><span class="accent"></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <h2 class="loader-title">Quar<span>Code</span></h2>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" class="navbar">
+    <div class="nav-wrap">
+        <a href="#/" class="nav-logo" onclick="go('/')">
+            <div class="logo-qr"><span></span><span></span><span></span><span></span><span></span><span class="accent"></span><span></span><span></span><span></span><span></span><span class="accent"></span><span></span><span></span><span></span><span></span><span></span></div>
+            Quar<span>Code</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#/" onclick="go('/')" class="active" data-p="/">Home</a>
+            <a href="#/generator" onclick="go('/generator')" data-p="/generator">Generatore</a>
+            <a href="#/pricing" onclick="go('/pricing')" data-p="/pricing">Prezzi</a>
+            <a href="#/dashboard" onclick="go('/dashboard')" data-p="/dashboard" id="navDash" style="display:none">Dashboard</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-btn" onclick="toggleTheme()" title="Tema"><i id="themeIcon" class="fas fa-moon"></i></button>
+            <button class="btn-login" id="btnLogin" onclick="go('/auth')">Accedi</button>
+            <button class="btn-user" id="btnUser" style="display:none" onclick="toggleUserMenu()">
+                <div class="avatar" id="avatarEl">U</div>
+                <span id="nameEl">Utente</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="userDrop">
+                <a onclick="go('/dashboard')"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a onclick="go('/settings')"><i class="fas fa-cog"></i> Impostazioni</a>
+                <hr>
+                <a onclick="logout()" class="logout-a"><i class="fas fa-sign-out-alt"></i> Esci</a>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- APP -->
+<main id="app"></main>
+
+<!-- TOAST -->
+<div id="toasts" class="toasts"></div>
+
+<!-- MODAL -->
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()" id="modalBox"></div>
+</div>
+
+<script src="db.js"></script>
+<script src="pricing.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
